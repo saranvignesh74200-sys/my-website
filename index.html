@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Comparison Tool</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px;
+            display: inline-block;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #result {
+            font-size: 20px;
+            color: green;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛒 Product Comparison Website</h1>
+
+<div class="box">
+    <h2>Product 1</h2>
+    Price: <input type="number" id="price1"><br>
+    Rating: <input type="number" step="0.1" id="rating1"><br>
+    Reviews: <input type="number" id="reviews1"><br>
+</div>
+
+<div class="box">
+    <h2>Product 2</h2>
+    Price: <input type="number" id="price2"><br>
+    Rating: <input type="number" step="0.1" id="rating2"><br>
+    Reviews: <input type="number" id="reviews2"><br>
+</div>
+
+<br>
+
+<button onclick="compare()">Compare Products</button>
+
+<div id="result"></div>
+
+<script>
+function compare() {
+    let p1 = parseFloat(document.getElementById("price1").value);
+    let r1 = parseFloat(document.getElementById("rating1").value);
+    let rev1 = parseFloat(document.getElementById("reviews1").value);
+
+    let p2 = parseFloat(document.getElementById("price2").value);
+    let r2 = parseFloat(document.getElementById("rating2").value);
+    let rev2 = parseFloat(document.getElementById("reviews2").value);
+
+    if (!p1 || !r1 || !rev1 || !p2 || !r2 || !rev2) {
+        document.getElementById("result").innerText = "⚠️ Please fill all fields";
+        return;
+    }
+
+    let score1 = (r1 * 2) + (rev1 / 10) - (p1 / 100);
+    let score2 = (r2 * 2) + (rev2 / 10) - (p2 / 100);
+
+    if (score1 > score2) {
+        document.getElementById("result").innerText = "✅ Product 1 is Better Choice";
+    } else if (score2 > score1) {
+        document.getElementById("result").innerText = "✅ Product 2 is Better Choice";
+    } else {
+        document.getElementById("result").innerText = "⚖️ Both products are similar";
+    }
+}
+</script>
+
+</body>
+</html>
